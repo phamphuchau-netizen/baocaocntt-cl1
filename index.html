@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Tiết Ứng Dụng CNTT - THPT Cao Lãnh 1</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: none; }
+        .card-header { background: linear-gradient(135deg, #0d6efd, #0dcaf0); color: white; border-radius: 15px 15px 0 0 !important; text-align: center; padding: 20px; }
+        .form-section { background-color: #ffffff; padding: 20px; border-radius: 10px; border: 1px solid #e9ecef; margin-bottom: 20px; }
+        .section-title { font-size: 1.1rem; font-weight: bold; color: #0d6efd; margin-bottom: 15px; border-bottom: 2px solid #0d6efd; padding-bottom: 5px; display: inline-block;}
+        .select2-container--default .select2-selection--multiple { border: 1px solid #ced4da; border-radius: 0.375rem; padding: 4px; }
+        .footer-text { text-align: center; font-size: 0.9rem; color: #6c757d; margin-top: 30px; margin-bottom: 20px; }
+        #loadingOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 9999; text-align: center; padding-top: 20vh; }
+    </style>
+</head>
+<body>
+
+    <div id="loadingOverlay">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+        <h4 class="mt-3 text-primary">Đang lưu dữ liệu và tải file lên hệ thống...</h4>
+        <p>Vui lòng không đóng trang này.</p>
+    </div>
+
+    <div class="container mt-4 mb-5" style="max-width: 800px;">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">BÁO CÁO TIẾT ỨNG DỤNG CNTT</h3>
+                <p class="mb-0 mt-1">Trường THPT Cao Lãnh 1</p>
+            </div>
+            <div class="card-body p-4">
+                
+                <form id="baoCaoForm">
+                    <div class="form-section">
+                        <div class="section-title">1. Thông tin chung (Không bị xóa khi nhập tiếp)</div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Học kì:</label>
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="hocKi" id="hk1" value="Học kì 1" checked>
+                                    <label class="form-check-label" for="hk1">Học kì 1</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="hocKi" id="hk2" value="Học kì 2">
+                                    <label class="form-check-label" for="hk2">Học kì 2</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="toCM" class="form-label fw-bold">Tổ Chuyên môn:</label>
+                                <select class="form-select" id="toCM" required>
+                                    <option value="">-- Chọn Tổ CM --</option>
+                                    <option value="Toán">Tổ Toán</option>
+                                    <option value="Lý - Tin - CN">Tổ Lý - Tin - CN</option>
+                                    <option value="Hóa - Sinh">Tổ Hóa - Sinh</option>
+                                    <option value="Ngữ Văn">Tổ Ngữ Văn</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="hoTen" class="form-label fw-bold">Họ và tên Giáo viên:</label>
+                                <input type="text" class="form-control" id="hoTen" placeholder="Nhập họ và tên..." required>
+                                </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" id="phanBaiDay">
+                        <div class="section-title">2. Chi tiết tiết dạy</div>
+                        
+                        <div class="mb-3">
+                            <label for="tenBai" class="form-label fw-bold">Tên bài dạy:</label>
+                            <input type="text" class="form-control" id="tenBai" placeholder="Ví dụ: Khái quát về môn Vật Lí..." required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="lop" class="form-label fw-bold">Lớp giảng dạy (Có thể chọn nhiều):</label>
+                                <select class="form-control select2" id="lop" multiple="multiple" required>
+                                    <option value="10A1">10A1</option> <option value="10A2">10A2</option> <option value="10A3">10A3</option>
+                                    <option value="11A1">11A1</option> <option value="11A2">11A2</option> <option value="11A3">11A3</option>
+                                    <option value="12A1">12A1</option> <option value="12A2">12A2</option> <option value="12A3">12A3</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="soTiet" class="form-label fw-bold">Số tiết:</label>
+                                <input type="number" class="form-control" id="soTiet" min="1" max="5" value="1" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="ngayDay" class="form-label fw-bold">Ngày dạy:</label>
+                                <input type="date" class="form-control" id="ngayDay" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="minhChung" class="form-label fw-bold">File minh chứng (< 15MB):</label>
+                                <input type="file" class="form-control" id="minhChung" accept=".pdf,.doc,.docx,.ppt,.pptx">
+                                <small class="text-danger">Nên dùng file PDF cho nhẹ hệ thống.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">LƯU & NHẬP TIẾT KHÁC</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-text">
+            HỆ THỐNG QUẢN LÝ TIẾT DẠY ỨNG DỤNG CNTT<br>
+            Thiết kế và phát triển: <strong>Phạm Phúc Hậu</strong><br>
+            © 2026 Bản quyền thuộc về <strong>MinhaTech</strong>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    
+    <script>
+        // LINK API CỦA GOOGLE APPS SCRIPT BẠN VỪA CUNG CẤP
+        const API_URL = "https://script.google.com/macros/s/AKfycbytJgEzSRFp-hOLa3LN3IjiS2eBofsFf0ZPGswHqucCJIryaUS0Jl0DFqemc7NvsIo/exec";
+
+        $(document).ready(function() {
+            // Kích hoạt giao diện chọn nhiều lớp
+            $('.select2').select2({
+                placeholder: "Bấm để chọn lớp...",
+                allowClear: true
+            });
+
+            // Gán ngày hiện tại làm mặc định cho ô Ngày Dạy
+            document.getElementById('ngayDay').valueAsDate = new Date();
+        });
+
+        // Hàm chuyển file sang Base64
+        function getBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    let encoded = reader.result.toString().replace(/^data:(.*,)?/, '');
+                    resolve(encoded);
+                };
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Xử lý khi bấm nút Gửi
+        document.getElementById("baoCaoForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            
+            // Hiện màn hình loading
+            document.getElementById("loadingOverlay").style.display = "block";
+
+            // Lấy dữ liệu từ form
+            let formData = {
+                hocKi: document.querySelector('input[name="hocKi"]:checked').value,
+                toCM: document.getElementById("toCM").value,
+                hoTen: document.getElementById("hoTen").value,
+                tenBai: document.getElementById("tenBai").value,
+                lop: $('#lop').val().join(", "), // Gom các lớp thành chuỗi cách nhau dấu phẩy
+                soTiet: document.getElementById("soTiet").value,
+                ngayDay: document.getElementById("ngayDay").value,
+                fileName: "",
+                mimeType: "",
+                fileBase64: ""
+            };
+
+            // Xử lý file nếu có
+            const fileInput = document.getElementById("minhChung");
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                if (file.size > 15 * 1024 * 1024) { // Kiểm tra dung lượng > 15MB
+                    alert("File quá lớn! Vui lòng chọn file dưới 15MB hoặc xuất ra PDF.");
+                    document.getElementById("loadingOverlay").style.display = "none";
+                    return;
+                }
+                formData.fileName = file.name;
+                formData.mimeType = file.type;
+                formData.fileBase64 = await getBase64(file);
+            }
+
+            // Gửi dữ liệu qua Google Apps Script
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" }, // Dùng text/plain để tránh lỗi CORS
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === "success") {
+                    alert("✅ Đã lưu thành công bài dạy!");
+                    // Chỉ xóa dữ liệu Phần 2 để nhập tiếp
+                    document.getElementById("tenBai").value = "";
+                    $('#lop').val(null).trigger('change'); // Reset thẻ chọn lớp
+                    document.getElementById("soTiet").value = "1";
+                    fileInput.value = "";
+                } else {
+                    alert("❌ Lỗi: " + result.message);
+                }
+            } catch (error) {
+                alert("❌ Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng hoặc liên hệ quản trị viên.");
+                console.error(error);
+            } finally {
+                // Tắt màn hình loading
+                document.getElementById("loadingOverlay").style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
